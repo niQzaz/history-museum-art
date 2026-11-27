@@ -52,7 +52,7 @@
       ],
       "image": "artworks/art_02-detail.webp",
       "sceneImage": "artworks/art_02.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection or catalogue page"
     },
@@ -74,7 +74,7 @@
       ],
       "image": "artworks/art_03-detail.webp",
       "sceneImage": "artworks/art_03.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection page"
     },
@@ -96,7 +96,7 @@
       ],
       "image": "artworks/art_04-detail.webp",
       "sceneImage": "artworks/art_04.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -120,7 +120,7 @@
       ],
       "image": "artworks/art_05-detail.webp",
       "sceneImage": "artworks/art_05.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -143,7 +143,7 @@
       ],
       "image": "artworks/art_06-detail.webp",
       "sceneImage": "artworks/art_06.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -167,7 +167,7 @@
       ],
       "image": "artworks/art_07-detail.webp",
       "sceneImage": "artworks/art_07.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection or catalogue page"
     },
@@ -190,7 +190,7 @@
       ],
       "image": "artworks/art_08-detail.webp",
       "sceneImage": "artworks/art_08.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -212,7 +212,7 @@
       ],
       "image": "artworks/art_09-detail.webp",
       "sceneImage": "artworks/art_09.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -238,7 +238,7 @@
       ],
       "image": "artworks/art_10-detail.webp",
       "sceneImage": "artworks/art_10.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "В сцене — документальная фотография экспозиции; в карточке — репродукция.",
       "verification": "title/year checked against collection page"
     },
@@ -260,7 +260,7 @@
       ],
       "image": "artworks/art_11-detail.webp",
       "sceneImage": "artworks/art_11.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection or catalogue page"
     },
@@ -282,7 +282,7 @@
       ],
       "image": "artworks/art_12-detail.webp",
       "sceneImage": "artworks/art_12.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection or catalogue page"
     },
@@ -304,7 +304,7 @@
       ],
       "image": "artworks/art_13-detail.webp",
       "sceneImage": "artworks/art_13.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -329,7 +329,7 @@
       ],
       "image": "artworks/art_14-detail.webp",
       "sceneImage": "artworks/art_14.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -352,7 +352,7 @@
       ],
       "image": "artworks/art_15-detail.webp",
       "sceneImage": "artworks/art_15.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -374,7 +374,7 @@
       ],
       "image": "artworks/art_16-detail.webp",
       "sceneImage": "artworks/art_16.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection or catalogue page"
     },
@@ -401,7 +401,7 @@
       ],
       "image": "artworks/art_17-detail.webp",
       "sceneImage": "artworks/art_17.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -423,7 +423,7 @@
       ],
       "image": "artworks/art_18-detail.webp",
       "sceneImage": "artworks/art_18.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection or catalogue page"
     },
@@ -445,7 +445,7 @@
       ],
       "image": "artworks/art_19-detail.webp",
       "sceneImage": "artworks/art_19.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection or catalogue page"
     },
@@ -467,7 +467,7 @@
       ],
       "image": "artworks/art_20-detail.webp",
       "sceneImage": "artworks/art_20.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "from supplied presentation; independent verification pending"
     },
@@ -491,7 +491,7 @@
       ],
       "image": "artworks/art_21_1-detail.webp",
       "sceneImage": "artworks/art_21_1.jpg",
-      "rights": "unverified",
+      "rights": "user-confirmed",
       "imageNote": "",
       "verification": "title/year checked against collection page"
     }

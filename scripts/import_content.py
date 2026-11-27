@@ -1,7 +1,7 @@
 """Import slide content and local reproduction assets. Pillow and python-pptx required."""
 import sys,json,re,zipfile,io
 from pathlib import Path
-from PIL import Image,ImageOps,ImageDraw,ImageFont
+from PIL import Image,ImageOps
 from pptx import Presentation
 root=Path(__file__).resolve().parents[1]; deck=Presentation(sys.argv[1]); archive=Path(sys.argv[2]); originals=zipfile.ZipFile(sys.argv[3]); entries=json.loads((root/'source/layout.json').read_text())
 rooms=['Вестибюль','Послевоенный мир и холодная война','Общество потребления и массовая культура','Технологии и идеология','Историческая память и общество','Современное искусство']
@@ -34,21 +34,12 @@ for h in range(1,6):
  roomdata.append({'id':h,'title':rooms[h],'summary':' '.join(texts)})
 content={'title':'Живопись второй половины XX — начала XXI века','subtitle':'От послевоенного мира до цифровой современности','author':'Багавеев Амир','rooms':roomdata,'items':items,'aliases':{'art-21-0':'art-09-0'},'conclusion':notes(22)[0]}
 (root/'public/data/content.json').write_text(json.dumps(content,ensure_ascii=False,indent=2))
-fontpath='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-def placeholder(size,text,dest):
- im=Image.new('RGB',size,'#e9e2d4');dr=ImageDraw.Draw(im);f=ImageFont.truetype(fontpath,max(12,min(size)//17));dr.rectangle((8,8,size[0]-8,size[1]-8),outline='#958777',width=2);dr.multiline_text((size[0]/2,size[1]/2),text,font=f,fill='#334941',anchor='mm',align='center',spacing=8);im.save(dest,quality=83)
 for e in entries:
  for k,img in enumerate(e['images']):
-  name=Path(img['file']).stem;im=ImageOps.exif_transpose(Image.open(archive/'assets'/img['file'])).convert('RGB');sc=im.copy();sc.thumbnail((1024,1024));sc.save(root/'local-assets/artworks'/f'{name}.jpg',quality=83,optimize=True)
+  name=Path(img['file']).stem;im=ImageOps.exif_transpose(Image.open(archive/'assets'/img['file'])).convert('RGB');sc=im.copy();sc.thumbnail((1024,1024));sc.save(root/'public/artworks'/f'{name}.jpg',quality=83,optimize=True)
   if e['slide']==10:im=Image.open(io.BytesIO(originals.read(next(n for n in originals.namelist() if 'chuck-close-big-self' in n)))).convert('RGB')
-  im.thumbnail((2200,2200));im.save(root/'local-assets/artworks'/f'{name}-detail.webp',quality=89,method=4)
-  placeholder(sc.size,'Репродукция\nне опубликована',root/'public/artworks'/f'{name}.jpg');placeholder(im.size,'Репродукция\nне опубликована',root/'public/artworks'/f'{name}-detail.webp')
+  im.thumbnail((2200,2200));im.save(root/'public/artworks'/f'{name}-detail.webp',quality=89,method=4)
 for p in (archive/'assets').glob('*.png'):
  if p.name=='facade_banner.png':continue
- im=Image.open(p).convert('RGB');im.thumbnail((1024,1024));im.save(root/'local-assets/textures'/f'{p.stem}.jpg',quality=87,optimize=True)
- # Original panels may include third-party images: default public build uses neutral labels.
- if p.stem=='title_final': text='Живопись XX–XXI века\nБагавеев Амир'
- else:
-  e=next(x for x in entries if x['panel']==p.name);text=e['name']+'\n\nИнформация в каталоге'
- placeholder(im.size,text,root/'public/textures'/f'{p.stem}.jpg')
+ im=Image.open(p).convert('RGB');im.thumbnail((1024,1024));im.save(root/'public/textures'/f'{p.stem}.jpg',quality=87,optimize=True)
 print(len(items),'unique artworks',len(entries),'stops')
