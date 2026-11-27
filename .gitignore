@@ -1,0 +1,8 @@
+node_modules/
+dist/
+local-assets/
+source/assets/
+*.blend
+*.blend1
+*.zip
+__pycache__/

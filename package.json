@@ -1,0 +1,1 @@
+{"name":"history-museum-art","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","build:local":"node scripts/build.mjs --local","dev":"node scripts/build.mjs --local && node scripts/serve.mjs","preview":"node scripts/serve.mjs","test":"node --test tests/*.test.js"},"engines":{"node":">=20"}}

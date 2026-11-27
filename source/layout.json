@@ -1,0 +1,274 @@
+[
+  {
+    "slide": 2,
+    "hall": 1,
+    "name": "Фрэнсис Бэкон",
+    "panel": "panel_02.png",
+    "images": [
+      {
+        "file": "art_02.jpg",
+        "aspect": 0.7547222222222222,
+        "source": "исходники/IMG_1984.jpeg"
+      }
+    ]
+  },
+  {
+    "slide": 3,
+    "hall": 1,
+    "name": "Джексон Поллок",
+    "panel": "panel_03.png",
+    "images": [
+      {
+        "file": "art_03.jpg",
+        "aspect": 2.0247469066366706,
+        "source": "исходники/f8bdf080ee19517c3d461ab708881f31.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 4,
+    "hall": 1,
+    "name": "Марк Ротко",
+    "panel": "panel_04.png",
+    "images": [
+      {
+        "file": "art_04.jpg",
+        "aspect": 0.9291666666666667,
+        "source": "исходники/0ed58d7d2b7f5781aeb1f810ac8e58d7.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 5,
+    "hall": 1,
+    "name": "Татьяна Яблонская",
+    "panel": "panel_05.png",
+    "images": [
+      {
+        "file": "art_05.jpg",
+        "aspect": 0.6354166666666666,
+        "source": "исходники/7510999@2x.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 6,
+    "hall": 1,
+    "name": "Виктор Попков",
+    "panel": "panel_06.png",
+    "images": [
+      {
+        "file": "art_06.jpg",
+        "aspect": 1.637852593266606,
+        "source": "исходники/origin.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 7,
+    "hall": 2,
+    "name": "Рой Лихтенштейн",
+    "panel": "panel_07.png",
+    "images": [
+      {
+        "file": "art_07.jpg",
+        "aspect": 0.5966666666666667,
+        "source": "исходники/roy-lichtenstein-girl-with-ball.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 8,
+    "hall": 2,
+    "name": "Энди Уорхол",
+    "panel": "panel_08.png",
+    "images": [
+      {
+        "file": "art_08.jpg",
+        "aspect": 1.5028901734104045,
+        "source": "исходники/1641064648_9-abrakadabra-fun-p-diptikh-monro-24.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 9,
+    "hall": 2,
+    "name": "Дэвид Хокни",
+    "panel": "panel_09.png",
+    "images": [
+      {
+        "file": "art_09.jpg",
+        "aspect": 1.3333333333333333,
+        "source": "исходники/d90f28db0e073f88f9ebe2ccc0db7fad.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 10,
+    "hall": 3,
+    "name": "Чак Клоуз",
+    "panel": "panel_10.png",
+    "images": [
+      {
+        "file": "art_10.jpg",
+        "aspect": 1.6,
+        "source": "исходники/Chuck Close com autorretrato exposicao 1980 Walker Art Center Minneapolis.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 11,
+    "hall": 3,
+    "name": "Бриджит Райли",
+    "panel": "panel_11.png",
+    "images": [
+      {
+        "file": "art_11.jpg",
+        "aspect": 0.9991666666666666,
+        "source": "исходники/70b024dd3ef2e72755f24f11c3c6c071.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 12,
+    "hall": 3,
+    "name": "Ричард Эстес",
+    "panel": "panel_12.png",
+    "images": [
+      {
+        "file": "art_12.jpg",
+        "aspect": 1.4157621519584709,
+        "source": "исходники/1977.93_cabinas-telefonicas.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 13,
+    "hall": 3,
+    "name": "Эрик Булатов",
+    "panel": "panel_13.png",
+    "images": [
+      {
+        "file": "art_13.jpg",
+        "aspect": 0.9812188577999233,
+        "source": "исходники/6724b7e738ae_w2560.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 14,
+    "hall": 4,
+    "name": "Герхард Рихтер",
+    "panel": "panel_14.png",
+    "images": [
+      {
+        "file": "art_14.jpg",
+        "aspect": 0.5636111111111111,
+        "source": "исходники/richtergerhard_cr85_unclerudi1965_lidicegallery_001.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 15,
+    "hall": 4,
+    "name": "Ансельм Кифер",
+    "panel": "panel_15.png",
+    "images": [
+      {
+        "file": "art_15.jpg",
+        "aspect": 1.4002574002574002,
+        "source": "PPTX: !!S15_03_kiefer_картина"
+      }
+    ]
+  },
+  {
+    "slide": 16,
+    "hall": 4,
+    "name": "Жан-Мишель Баския",
+    "panel": "panel_16.png",
+    "images": [
+      {
+        "file": "art_16.jpg",
+        "aspect": 1.0022271714922049,
+        "source": "исходники/2.-Jean-Michel-Basquiat-Hollywood-Africans-1983-Whitney-Museum-of-American-Art-ARS-New-York-ADAGP-Pa.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 17,
+    "hall": 5,
+    "name": "Крис Офили",
+    "panel": "panel_17.png",
+    "images": [
+      {
+        "file": "art_17.jpg",
+        "aspect": 0.7469444444444444,
+        "source": "исходники/68e9bc625dfe38422444ed4558795deb.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 18,
+    "hall": 5,
+    "name": "Такаси Мураками",
+    "panel": "panel_18.png",
+    "images": [
+      {
+        "file": "art_18.jpg",
+        "aspect": 1.5087336244541485,
+        "source": "PPTX: !!S18_03_murakami_картина"
+      }
+    ]
+  },
+  {
+    "slide": 19,
+    "hall": 5,
+    "name": "Джули Мехрету",
+    "panel": "panel_19.png",
+    "images": [
+      {
+        "file": "art_19.jpg",
+        "aspect": 1.3211009174311927,
+        "source": "исходники/JM_0390_04_Stadia_II_from_Carnegie_92MB.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 20,
+    "hall": 5,
+    "name": "Керри Джеймс Маршалл",
+    "panel": "panel_20.png",
+    "images": [
+      {
+        "file": "art_20.jpg",
+        "aspect": 1.4139827179890023,
+        "source": "исходники/d90a56afc71083bd73f1e837d1d8590f.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 21,
+    "hall": 5,
+    "name": "От кисти к экрану",
+    "panel": "panel_21.png",
+    "images": [
+      {
+        "file": "art_21_0.jpg",
+        "aspect": 1.3333333333333333,
+        "source": "исходники/d90f28db0e073f88f9ebe2ccc0db7fad.jpg"
+      },
+      {
+        "file": "art_21_1.jpg",
+        "aspect": 0.7455555555555555,
+        "source": "исходники/4afabaa002a47b28be2f1b5b71df1e53.jpg"
+      }
+    ]
+  },
+  {
+    "slide": 22,
+    "hall": 5,
+    "name": "Заключение",
+    "panel": "panel_22.png",
+    "images": []
+  }
+]
