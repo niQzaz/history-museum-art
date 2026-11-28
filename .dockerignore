@@ -1,0 +1,7 @@
+node_modules
+dist
+.git
+local-assets
+source
+*.zip
+*.blend
