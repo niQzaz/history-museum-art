@@ -18,7 +18,9 @@ import (
  "github.com/coder/websocket"
 )
 
-const capacity=5
+const capacity=40
+const paletteSize=5
+const tickInterval=200*time.Millisecond
 type Pose struct {
  X float64 `json:"x"`
  Y float64 `json:"y"`
@@ -47,16 +49,18 @@ type Hub struct {
  clients map[*Client]bool
  next uint64
  dirty bool
+ limit int
 }
-func newHub()*Hub{return &Hub{clients:make(map[*Client]bool)}}
+func newHub()*Hub{return newHubWithLimit(capacity)}
+func newHubWithLimit(limit int)*Hub{return &Hub{clients:make(map[*Client]bool),limit:limit}}
 func(h *Hub)add()*Client{
  h.mu.Lock();defer h.mu.Unlock()
- if len(h.clients)>=capacity{return nil}
+ if len(h.clients)>=h.limit{return nil}
  h.next++
- used:=[capacity]bool{}
- for c:=range h.clients{used[c.player.Color]=true}
+ used:=[paletteSize]int{}
+ for c:=range h.clients{used[c.player.Color]++}
  color:=0
- for used[color]{color++}
+ for i:=1;i<paletteSize;i++{if used[i]<used[color]{color=i}}
  c:=&Client{player:Player{ID:strconv.FormatUint(h.next,36),Color:color},updates:make(chan Packet,1)}
  h.clients[c]=true;h.dirty=true
  return c
@@ -72,7 +76,7 @@ func(h *Hub)broadcast(){
  players:=make([]Player,0,len(h.clients))
  for c:=range h.clients{if c.ready{players=append(players,c.player)}}
  for c:=range h.clients{
-  msg:=Packet{Type:"state",You:c.player.ID,Players:players,Limit:capacity}
+  msg:=Packet{Type:"state",You:c.player.ID,Players:players,Limit:h.limit}
   select{case c.updates<-msg:default:
    select{case <-c.updates:default:}
    select{case c.updates<-msg:default:}
@@ -101,7 +105,7 @@ func(h *Hub)serveWS(w http.ResponseWriter,r *http.Request){
  defer c.CloseNow()
  c.SetReadLimit(512)
  cl:=h.add()
- if cl==nil{_ = write(c,Packet{Type:"full",Limit:capacity});_ = c.Close(websocket.StatusPolicyViolation,"museum full");return}
+ if cl==nil{_ = write(c,Packet{Type:"full",Limit:h.limit});_ = c.Close(websocket.StatusPolicyViolation,"museum full");return}
  defer h.remove(cl)
  ctx,cancel:=context.WithCancel(r.Context());defer cancel()
  go func(){
@@ -123,7 +127,7 @@ func(h *Hub)serveWS(w http.ResponseWriter,r *http.Request){
 func handler(h *Hub,site string)http.Handler{
  mux:=http.NewServeMux()
  mux.HandleFunc("/health",func(w http.ResponseWriter,r *http.Request){
-  w.Header().Set("Content-Type","application/json");fmt.Fprintln(w,`{"ok":true}`)
+  w.Header().Set("Content-Type","application/json");w.Header().Set("Cache-Control","no-store");h.mu.Lock();n:=len(h.clients);h.mu.Unlock();_ = json.NewEncoder(w).Encode(map[string]any{"ok":true,"capacity":h.limit,"connected":n})
  })
  mux.HandleFunc("/ws",h.serveWS)
  mux.HandleFunc("/data/multiplayer.json",func(w http.ResponseWriter,r *http.Request){
@@ -140,10 +144,13 @@ func handler(h *Hub,site string)http.Handler{
 }
 func main(){
  port:=os.Getenv("PORT");if port==""{port="8080"}
+ host:=os.Getenv("BIND_HOST")
+ limit:=capacity
+ if v:=os.Getenv("MUSEUM_CAPACITY");v!=""{n,e:=strconv.Atoi(v);if e!=nil||n<1||n>capacity{log.Fatal("MUSEUM_CAPACITY must be 1..40")};limit=n}
  site:=os.Getenv("SITE_DIR");if site==""{site="dist"}
  if _,e:=os.Stat(filepath.Join(site,"index.html"));e!=nil{log.Fatal("site missing: ",e)}
- h:=newHub()
- go func(){t:=time.NewTicker(100*time.Millisecond);defer t.Stop();for range t.C{h.broadcast()}}()
- log.Printf("Museum preview and multiplayer on :%s",port)
- log.Fatal((&http.Server{Addr:":"+port,Handler:handler(h,site),ReadHeaderTimeout:5*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16384}).ListenAndServe())
+ h:=newHubWithLimit(limit)
+ go func(){t:=time.NewTicker(tickInterval);defer t.Stop();for range t.C{h.broadcast()}}()
+ log.Printf("Museum preview and multiplayer on %s:%s (capacity %d, snapshots 5 Hz)",host,port,limit)
+ log.Fatal((&http.Server{Addr:host+":"+port,Handler:handler(h,site),ReadHeaderTimeout:5*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16384}).ListenAndServe())
 }
