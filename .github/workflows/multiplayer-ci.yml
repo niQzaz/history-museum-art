@@ -1,7 +1,7 @@
 name: Multiplayer checks
 on:
   push:
-    branches: [feat/multiplayer-museum]
+    branches: [feat/multiplayer-museum, feat/classroom-capacity]
   pull_request:
     branches: [main]
   workflow_dispatch:

@@ -1,4 +1,7 @@
 // One public gallery. No accounts, nicknames, storage, or room codes.
+export const MAX_PLAYERS=40;
+export const MAX_STATE_BYTES=32768;
+export const validState=m=>m&&m.type==='state'&&Number.isInteger(m.limit)&&m.limit>=1&&m.limit<=MAX_PLAYERS&&Array.isArray(m.players)&&m.players.length<=m.limit&&typeof m.you==='string';
 export const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const angleStep=(a,b,k)=>a+wrapAngle(b-a)*k;
 export function socketURL(value,here){
@@ -34,12 +37,12 @@ export class Multiplayer{
   try{ws=new WebSocket(this.url);}catch{this.later();return;}
   this.socket=ws;
   const watchdog=setTimeout(()=>{if(ws.readyState===0)ws.close();},12000);
-  ws.onopen=()=>{clearTimeout(watchdog);if(this.socket!==ws)return;this.lastSent=null;this.say('Подключено · 1/5');};
+  ws.onopen=()=>{clearTimeout(watchdog);if(this.socket!==ws)return;this.lastSent=null;this.say('Подключено · ожидание участников');};
   ws.onmessage=e=>{
-   if(this.socket!==ws||typeof e.data!=='string'||e.data.length>4096)return;
+   if(this.socket!==ws||typeof e.data!=='string'||e.data.length>MAX_STATE_BYTES)return;
    let m;try{m=JSON.parse(e.data);}catch{return;}
    if(m.type==='full'){this.full=true;this.say('Музей заполнен · одиночный режим');return;}
-   if(m.type!=='state'||!Array.isArray(m.players)||m.players.length>5||typeof m.you!=='string')return;
+   if(!validState(m))return;
    const ids=new Set();
    for(const a of m.players){
     if(!validPlayer(a)||a.id===m.you)continue;
@@ -48,14 +51,14 @@ export class Multiplayer{
     else this.remote.set(a.id,{...a,target:a});
    }
    for(const id of this.remote.keys())if(!ids.has(id))this.remote.delete(id);
-   this.say('Посетители: '+(this.remote.size+1)+'/5');
+   this.say('Посетители: '+(this.remote.size+1)+'/'+m.limit);
   };
   ws.onerror=()=>{if(this.socket===ws)ws.close();};
   ws.onclose=()=>{clearTimeout(watchdog);if(this.socket!==ws)return;this.socket=null;this.remote.clear();this.lastSent=null;this.say(this.full?'Музей заполнен · одиночный режим':'Одиночный режим · повтор подключения');this.later();};
  }
  later(){if(!this.running)return;clearTimeout(this.retry);this.retry=setTimeout(()=>this.connect(),5000+Math.random()*2500);}
  update(t,p,yaw,moving){
-  const ws=this.socket;if(!ws||ws.readyState!==1||!p||t-this.lastTime<100||ws.bufferedAmount>4096)return;
+  const ws=this.socket;if(!ws||ws.readyState!==1||!p||t-this.lastTime<200||ws.bufferedAmount>4096)return;
   const v={type:'pose',x:+p[0].toFixed(3),y:+p[1].toFixed(3),z:+p[2].toFixed(3),yaw:+wrapAngle(yaw).toFixed(3),moving:!!moving};
   const raw=JSON.stringify(v);if(raw===this.lastSent&&t-this.lastTime<15000)return;
   try{ws.send(raw);this.lastSent=raw;this.lastTime=t;}catch{}

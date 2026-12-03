@@ -2,8 +2,8 @@
 // Meshes are shared between all remote visitors, and never added to collision geometry.
 export const palette=[[.32,.58,.43],[.68,.34,.23],[.26,.48,.74],[.69,.52,.21],[.52,.34,.68]];
 const ivory=[.93,.88,.78],pink=[.79,.53,.44],white=[1,1,1],blue=[.025,.29,.61],black=[.015,.012,.01],mouth=[.12,.025,.025];
-function ellipsoid(out,center,scale,tilt=0){
- const sn=Math.sin(tilt),cs=Math.cos(tilt),nx=10,ny=6;
+function ellipsoid(out,center,scale,tilt=0,nx=10,ny=6){
+ const sn=Math.sin(tilt),cs=Math.cos(tilt);
  const rot=(x,y,z)=>[x,y*cs-z*sn,y*sn+z*cs];
  function vertex(i,j){
   const a=Math.PI*i/ny,b=2*Math.PI*j/nx,u=[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)];
@@ -15,9 +15,9 @@ function ellipsoid(out,center,scale,tilt=0){
   if(i!==ny-1){vertex(i,j+1);vertex(i+1,j);vertex(i+1,j+1);}
  }
 }
-export function rabbitGeometry(){
+export function rabbitGeometry(low=false){
  const groups=[];
- function part(color,shapes,limb=null){const mesh={p:[],n:[],uv:[],color,limb};for(const [c,s,a] of shapes)ellipsoid(mesh,c,s,a);groups.push(mesh);}
+ function part(color,shapes,limb=null){const mesh={p:[],n:[],uv:[],color,limb};for(const [c,s,a] of shapes)ellipsoid(mesh,c,s,a,low?6:10,low?4:6);groups.push(mesh);}
  part(ivory,[
   [[0,.43,0],[.23,.31,.25]],[[0,.84,0],[.31,.31,.30]],
   [[-.02,1.22,-.17],[.10,.26,.09],-.33],[[ -.02,1.22,.17],[.10,.26,.09],.33],
@@ -49,16 +49,18 @@ export class Rabbits{
  constructor(renderer){
   this.r=renderer;const g=renderer.gl;
   const buffer=(arr,size)=>{const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array(arr),g.STATIC_DRAW);return {b,size,count:arr.length/size};};
-  this.parts=rabbitGeometry().map(m=>({a:buffer(m.p,3),b:buffer(m.n,3),c:buffer(m.uv,2),color:m.color,limb:m.limb}));
+  const upload=low=>rabbitGeometry(low).map(m=>({a:buffer(m.p,3),b:buffer(m.n,3),c:buffer(m.uv,2),color:m.color,limb:m.limb}));
+  this.parts=upload(false);this.lowParts=upload(true);
  }
  draw(players,eye,t){
   const r=this.r,g=r.gl;let draws=0;
   g.uniform1f(r.u.uTextured,0);g.uniform1f(r.u.uUnlit,0);g.bindTexture(g.TEXTURE_2D,r.blank);
   for(const a of players){
    const dist=Math.hypot(a.x-eye[0],a.z-eye[2]);if(dist<.42||dist>40)continue;
+   const low=dist>(r.quality==='low'?5:10)|| (r.quality==='low'&&players.length>15&&dist>3);
    const phase=t*.009+Number.parseInt(a.id,36),wave=a.moving?Math.sin(phase)*.52:Math.sin(phase*.25)*.045;
    const y=a.y-1.65+(a.moving?Math.abs(Math.sin(phase))*.025:0);
-   for(const m of this.parts){
+   for(const m of low?this.lowParts:this.parts){
     const swing=m.limb?wave*m.limb.side*(m.limb.arm?-1:1):0;
     g.uniformMatrix4fv(r.u.uModel,false,modelMatrix(a.x,y,a.z,a.yaw,m.limb?.pivot,swing));
     g.uniform3fv(r.u.uColor,m.color==='accent'?palette[a.color]:m.color);
