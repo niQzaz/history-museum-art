@@ -14,7 +14,7 @@ FROM debian:bookworm-slim
 WORKDIR /app
 COPY --from=backend /museum /usr/local/bin/museum
 COPY --from=web /app/dist /app/dist
-ENV SITE_DIR=/app/dist PORT=8080
+ENV SITE_DIR=/app/dist PORT=8080 MUSEUM_CAPACITY=15
 USER 65532:65532
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/museum"]
